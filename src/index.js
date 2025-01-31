@@ -9,7 +9,7 @@ function Test() {
   const [movieRating, setMovieRating] = useState(0);
   return (
     <div>
-      <StarRating color="blue" maxRating={10} onSetRating={setMovieRating} />;
+      <StarRating color="blue" maxRating={10} onSetRating={setMovieRating} />
       <p>This movie was rated {movieRating} stars</p>
     </div>
   );
@@ -20,7 +20,7 @@ root.render(
   <React.StrictMode>
     {/* <App /> */}
     <StarRating
-      maxRating={5}
+      maxRating={6}
       messages={["terrible", "Bad", "OKay", "Good", "Amazing"]}
     />
     <StarRating size={24} color="red" className="test" defaultRating={2} />
