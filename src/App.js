@@ -55,15 +55,19 @@ const OMDB_API_KEY = "8111889e";
 export default function App() {
   const [movies, setMovies] = useState([]);
   const [watched, setWatched] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+
   const query = "interstellar";
 
   useEffect(function () {
     async function fetchMovies() {
+      setIsLoading(true);
       const res = await fetch(
         `http://www.omdbapi.com/?apikey=${OMDB_API_KEY}&s=${query}`
       );
       const data = await res.json();
       setMovies(data.Search);
+      setIsLoading(false);
     }
     fetchMovies();
   }, []); // useEffect exécuté seulement une fois quand on monte le composant pour la première fois ([] en 2ème paramètre signifie seulement au montage)
@@ -76,9 +80,7 @@ export default function App() {
       </NavBar>
 
       <Main>
-        <Box>
-          <MovieList movies={movies} />
-        </Box>
+        <Box>{isLoading ? <Loader /> : <MovieList movies={movies} />}</Box>
 
         <Box>
           <WatchedSummary watched={watched} />
@@ -87,6 +89,10 @@ export default function App() {
       </Main>
     </>
   );
+}
+
+function Loader() {
+  return <p className="loader">Loading</p>;
 }
 
 function NavBar({ children }) {
@@ -177,7 +183,6 @@ function MovieList({ movies }) {
     </ul>
   );
 }
-
 function Movie({ movie }) {
   return (
     <li>
@@ -199,7 +204,7 @@ function WatchedSummary({ watched }) {
   const avgRuntime = average(watched.map((movie) => movie.runtime));
 
   return (
-    <div className="Watchedsummary">
+    <div className="summary">
       <h2>Movies you watched</h2>
       <div>
         <p>
