@@ -19,7 +19,6 @@ export default function MovieDetails({
   )?.userRating;
 
   const {
-    imdbID,
     Title: title,
     Year: year,
     Poster: poster,
@@ -60,6 +59,14 @@ export default function MovieDetails({
       getMovieDetails();
     },
     [selectedId]
+  );
+
+  useEffect(
+    function () {
+      if (!title) return;
+      document.title = `Movie | ${title}`;
+    },
+    [title]
   );
 
   return (
