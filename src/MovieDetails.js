@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { OMDB_API_KEY } from "./ueMovies";
+import { OMDB_API_KEY } from "./useMovies";
 import Loader from "./Loader";
 import StarRating from "./starRating";
 
